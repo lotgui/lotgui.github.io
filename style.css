@@ -44,3 +44,8 @@ body{font-size:16px}.hero h1{word-break:keep-all;overflow-wrap:normal;text-wrap:
 .setup-panel ol{padding-inline-start:24px}
 .setup-panel li+li{margin-top:6px}
 @media(max-width:700px){.binding-setup{grid-template-columns:1fr}.setup-panel{padding:20px}}
+
+.video-navigation{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:56px}
+.video-navigation h3{margin:0}
+.video-navigation+.video-row{margin-top:18px;padding-top:28px}
+@media(max-width:700px){.video-navigation{margin-top:36px}.video-navigation+.video-row{margin-top:14px;padding-top:20px}}
