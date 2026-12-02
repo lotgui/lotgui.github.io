@@ -18,10 +18,10 @@ Object.assign(messages.en, {
   vscodeDemoOpen: 'Open the MP4',
   vscodeDemoDownload: 'Download the demo video',
   languageDemosTitle: 'Demos by language',
-  csharpDemoTitle: 'C# · Button events and dialogs',
-  csharpDemoDesc: 'See the .NET 10 sample command and event code. The live LotGUI window calls the native library through P/Invoke and displays confirmation and cancellation results.',
-  pythonDemoTitle: 'Python · Button events and dialogs',
-  pythonDemoDesc: 'See the Python sample command and event code. The live LotGUI window calls the native library through ctypes and displays confirmation and cancellation results.'
+  csharpDemoTitle: 'C# · Write a button event in VS Code',
+  csharpDemoDesc: 'Double-click the button in LotGUI Designer, write ShowDialog in the generated C# handler, then run the .NET 10 app and click the button to open the native dialog.',
+  pythonDemoTitle: 'Python · Write a button event in VS Code',
+  pythonDemoDesc: 'Double-click the button in LotGUI Designer, write show_dialog in the generated Python handler, then run the Python app and click the button to open the native dialog.'
 });
 Object.assign(messages.en, {
   languageInstallGuide: 'Install and run',
@@ -38,16 +38,16 @@ Object.assign(messages.en, {
   installVsix: 'Download the LotGUI Designer VSIX',
   installVsixStep: 'In VS Code Extensions, choose ⋯ → Install from VSIX… and open the downloaded file.',
   openDesignerStep: 'Right-click a .lotml file and choose LotGUI: Open Designer.',
-  installPreviewNote: 'Build lotml_preview for the native Vulkan preview. The designer generates event code for C++ examples.',
+  installPreviewNote: 'Select C++, C#, or Python in the designer toolbar. Build lotml_preview for the Vulkan preview. Run the app in the selected language to exercise its event code.',
   installDesignerDocs: 'Build the extension from source',
   installPreviewGuide: 'Build the Vulkan preview',
   migrationTitle: 'Move from C++ to C# or Python',
   migrationIntro: 'The Windows x64 preview calls the same native library, lotui_c.dll, through P/Invoke in C# or ctypes in Python.',
-  migrationRun: 'Run the sample in your target language to check that the DLL loads and the window opens.',
-  migrationWidgets: 'Build the screen using the available widgets: a window, Row and Column layouts, Label, Button, and a modal dialog.',
-  migrationEvents: 'Read button clicks and dialog results from the event queue and write their handlers in C# or Python.',
+  migrationRun: 'Open screen.lotml from the target language\'s sample folder in the designer.',
+  migrationWidgets: 'Select C# or Python in the designer toolbar and double-click the button.',
+  migrationEvents: 'Write the event handler in the target language, save the layout and code, and run the sample.',
   migrationLotmlTitle: 'Reusing .lotml layouts from the designer',
-  migrationLotml: 'C++ applications can currently load .lotml layouts, and the designer generates C++ event code. Sharing the same .lotml file with C# or Python requires binding APIs for loading LotML, finding widgets by ID, and connecting events.',
+  migrationLotml: 'The C# and Python samples load the .lotml layout edited in the designer. C# events are generated in screen.lotml.events.cs and Python events in screen_events.py.',
   migrationCsharp: 'Run the C# sample',
   migrationPython: 'Run the Python sample'
 });
