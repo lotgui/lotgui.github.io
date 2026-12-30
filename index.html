@@ -86,7 +86,33 @@
 </nav>
 <section class="setup-section" id="install-cpp" aria-labelledby="install-cpp-title">
   <h3 id="install-cpp-title">C++</h3>
-<div class="start-grid"><div class="steps"><article><span>01</span><div><h3 data-t="step1">ZIP 또는 clone으로 저장소 받기</h3><code>git clone https://github.com/lotcad/LotGUI_Sample.git</code></div></article><article><span>02</span><div><h3 data-t="step2">VS Code에서 빌드</h3><code>Windows · Ctrl+Shift+B<br>macOS · Cmd+Shift+B</code></div></article><article><span>03</span><div><h3 data-t="step3">실행할 예제 선택</h3><p data-t="moduleDesc">Terminal → Run Task에서 LotGUI: run example (portable)을 선택하세요. macOS는 앞서 안내한 도구 설치가 필요합니다.</p></div></article><a class="textlink" href="https://github.com/lotcad/LotGUI_Sample/blob/main/docs/sdk-distribution.md" data-t="buildGuide">SDK 연결과 수동 빌드 안내</a><a class="textlink source-zip" href="https://github.com/lotcad/LotGUI_Sample/archive/refs/heads/main.zip" data-t="sourceZip">소스 ZIP 받기</a></div><div class="code-box"><div class="code-head"><div role="tablist" aria-label="Code language"><button class="active" role="tab" aria-selected="true" aria-controls="code-panel" id="code-cpp" data-code="cpp">C++</button><button role="tab" aria-selected="false" aria-controls="code-panel" id="code-lotml" data-code="lotml">LotML</button></div><button id="copy" data-t="copy">복사</button></div><pre id="code-panel" role="tabpanel" aria-labelledby="code-cpp"><code id="code-content"></code></pre><div class="code-foot">lotui/lotui.h <span>One widget tree. Two ways to build.</span></div></div></div>
+<p class="setup-copy"><span data-t="cppSdkIntro">LotGUI C++ SDK는 공개 헤더와 정적 라이브러리로 제공됩니다. 아래에서 OS와 컴파일러에 맞는 패키지를 선택하세요.</span></p>
+<div class="actions setup-actions">
+<a class="textlink" href="https://github.com/lotcad/LotGUI_Sample/archive/refs/heads/main.zip"><span data-t="cppFullDownload">C++ 예제와 포함 SDK 받기 (ZIP)</span></a>
+<a class="textlink" href="https://github.com/lotcad/LotGUI_Sample"><span data-t="cppRepository">GitHub 저장소</span></a>
+</div>
+<div class="platform-grid binding-setup">
+<article><h4>Windows x64 · VS Code</h4><p><span data-t="cppWindowsBundled">LLVM-MinGW Release SDK 포함. 저장소 ZIP을 풀어 VS Code로 열고 Ctrl+Shift+B를 누르세요. 첫 실행에서 컴파일러, CMake, Ninja, Vulkan 헤더와 폰트를 준비합니다.</span></p><div class="actions setup-actions">
+<a class="textlink" href="https://github.com/lotcad/LotGUI_Sample/blob/main/docs/portable-build.md"><span data-t="cppPortableGuide">Windows 자동 빌드 안내</span></a>
+<a class="textlink" href="https://github.com/lotcad/LotGUI_Sample/raw/refs/heads/main/sdk/packages/windows-x64-llvm-mingw-20260616.zip"><span data-t="cppPortableDownload">LLVM-MinGW SDK만 받기</span></a>
+</div></article>
+<article><h4>Windows x64 · Visual Studio / MSVC</h4><p><span data-t="cppMsvcSeparate">MSVC용 .lib SDK는 별도로 준비하거나 원본 LotGUI에서 빌드해야 합니다. Visual Studio C++ 데스크톱 개발, Vulkan 개발 파일과 Noto Sans KR 폰트를 준비한 뒤 SDK 경로를 지정하세요.</span></p>
+<pre class="setup-command"><code>cmake -S . -B build-msvc -G "Visual Studio 17 2022" -A x64 -DLOTGUI_SDK_ROOT="sdk/windows-x64-msvc" -DLOTGUI_FONT_FILE="C:/fonts/NotoSansKR-Regular.ttf"
+cmake --build build-msvc --config Release</code></pre>
+<a class="textlink" href="https://github.com/lotcad/LotGUI_Sample/blob/main/docs/sdk-distribution.md#windows-x64--msvc"><span data-t="cppMsvcGuide">MSVC SDK 제작 및 배포 안내</span></a>
+</article>
+<article><h4>macOS ARM64</h4><p><span data-t="cppMacBundled">Apple Silicon용 Release SDK 포함. macOS 27 이상에서 Apple Clang, CMake, Ninja, Vulkan SDK/MoltenVK, Noto Sans KR를 준비하세요. VS Code에서는 Cmd+Shift+B를 누릅니다.</span></p><pre class="setup-command"><code>bash tools/build-macos.sh</code></pre><div class="actions setup-actions">
+<a class="textlink" href="https://github.com/lotcad/LotGUI_Sample/blob/main/docs/macos-build.md"><span data-t="cppMacGuide">macOS 빌드 안내</span></a>
+<a class="textlink" href="https://github.com/lotcad/LotGUI_Sample/raw/refs/heads/main/sdk/packages/macos-arm64-clang-20261020.zip"><span data-t="cppMacDownload">macOS ARM64 SDK만 받기</span></a>
+</div></article>
+<article><h4>Ubuntu / Linux x64</h4><p><span data-t="cppLinuxSeparate">GCC용 SDK를 대상 배포판에 맞춰 별도로 빌드합니다. 네이티브 예제는 X11과 Vulkan 환경이 필요합니다. 아래 명령은 SDK와 폰트를 준비한 뒤 실행하세요.</span></p>
+<pre class="setup-command"><code>cmake -S . -B build-linux -DCMAKE_BUILD_TYPE=Release -DLOTGUI_SDK_ROOT="sdk/linux-x64-gcc" -DLOTGUI_FONT_FILE="/path/to/NotoSansKR-Regular.ttf"
+cmake --build build-linux --parallel</code></pre>
+<a class="textlink" href="https://github.com/lotcad/LotGUI_Sample/blob/main/docs/sdk-distribution.md#linux--gcc-x11"><span data-t="cppLinuxGuide">Linux SDK 제작 및 배포 안내</span></a>
+</article></div>
+<p class="setup-copy"><span data-t="cppRunHint">Windows 자동 빌드와 macOS에서는 VS Code의 Terminal → Run Task → LotGUI: run example (portable)에서 예제를 선택하세요. Windows와 Linux에서 실행하려면 Vulkan 지원 그래픽 드라이버가 필요합니다.</span></p>
+<p class="setup-copy"><span data-t="cppCMakeHint">기존 C++ 프로젝트에서는 find_package(LotUI CONFIG REQUIRED)로 SDK를 찾고, 필요한 LotUI CMake 타깃을 연결합니다.</span></p>
+<div class="binding-setup"><div class="code-box"><div class="code-head"><div role="tablist" aria-label="Code language"><button class="active" role="tab" aria-selected="true" aria-controls="code-panel" id="code-cpp" data-code="cpp">C++</button><button role="tab" aria-selected="false" aria-controls="code-panel" id="code-lotml" data-code="lotml">LotML</button></div><button id="copy" data-t="copy">복사</button></div><pre id="code-panel" role="tabpanel" aria-labelledby="code-cpp"><code id="code-content"></code></pre><div class="code-foot">lotui/lotui.h <span>One widget tree. Two ways to build.</span></div></div></div>
 </section>
 <section class="setup-section" aria-labelledby="install-bindings-title">
   <h3 id="install-bindings-title" data-t="installBindingsTitle">C#·Python 공통 준비</h3>
@@ -150,4 +176,4 @@
 </section>
 </section>
 <section class="license wrap"><div><div class="eyebrow">OPEN BY DESIGN</div><h2 data-t="licenseTitle">당신의 앱에, 자유롭게.</h2><p data-t="licenseDesc">공개 헤더·예제의 라이선스와 플랫폼별 SDK 사용·배포 안내를 저장소에서 확인하세요.</p></div><a class="btn primary" href="https://github.com/lotcad/LotGUI_Sample" data-t="source">GitHub에서 SDK·예제 보기</a></section></main>
-<footer class="wrap"><a class="brand" href="#"><span class="logo" role="img" aria-label="LotGUI blue and silver brand icon"></span>LotGUI<span class="footer-note">C++ GUI FRAMEWORK</span></a><div><a href="https://github.com/lotcad/LotGUI_Sample/blob/main/LICENSE">MIT License</a><a href="https://github.com/lotcad/LotGUI_Sample/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a><a href="https://lotcad.github.io/">LotCAD</a></div><p data-t="footer">공개 저장소의 문서와 실제 실행 예제를 바탕으로 구성했습니다.</p><p data-t="updated">콘텐츠 갱신 · 2026.12.02</p></footer><span id="announcement" class="sr-only" role="status"></span><script src="app.js?v=text-capture"></script></body></html>
+<footer class="wrap"><a class="brand" href="#"><span class="logo" role="img" aria-label="LotGUI blue and silver brand icon"></span>LotGUI<span class="footer-note">C++ GUI FRAMEWORK</span></a><div><a href="https://github.com/lotcad/LotGUI_Sample/blob/main/LICENSE">MIT License</a><a href="https://github.com/lotcad/LotGUI_Sample/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a><a href="https://lotcad.github.io/">LotCAD</a></div><p data-t="footer">공개 저장소의 문서와 실제 실행 예제를 바탕으로 구성했습니다.</p><p data-t="updated">콘텐츠 갱신 · 2026.12.02</p></footer><span id="announcement" class="sr-only" role="status"></span><script src="app.js?v=cpp-sdk-guide"></script></body></html>
